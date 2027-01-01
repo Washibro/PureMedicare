@@ -753,47 +753,66 @@ export function PatientEmrClient({
       ) : null}
 
       {tab === "billing" ? (
-        <div className="overflow-x-auto rounded-[var(--card-radius)] border border-dash-line bg-surface">
-          <table className="w-full min-w-[560px] text-left text-sm">
-            <thead className="border-b border-dash-line bg-dash-bg text-xs font-medium text-ink-secondary">
-              <tr>
-                <th className="px-4 py-3">Invoice</th>
-                <th className="px-4 py-3">Date</th>
-                <th className="px-4 py-3 text-right">Total</th>
-                <th className="px-4 py-3 text-right">Paid</th>
-                <th className="px-4 py-3 text-right">Due</th>
-                <th className="px-4 py-3">Status</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-dash-line">
-              {patient.invoices.length === 0 ? (
+        <div className="space-y-3">
+          <div className="flex justify-end">
+            <a
+              href={`/dashboard/billing?search=${encodeURIComponent(patient.patientCode)}`}
+              className="min-h-10 inline-flex items-center rounded-[var(--btn-radius)] bg-primary-strong px-4 text-xs font-medium text-on-primary hover:bg-primary-hover"
+            >
+              Manage billing & payments
+            </a>
+          </div>
+          <div className="overflow-x-auto rounded-[var(--card-radius)] border border-dash-line bg-surface">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="border-b border-dash-line bg-dash-bg text-xs font-medium text-ink-secondary">
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-xs text-ink-muted">
-                    No invoices yet. Full billing tools are added in Step 5.
-                  </td>
+                  <th className="px-4 py-3">Invoice</th>
+                  <th className="px-4 py-3">Date</th>
+                  <th className="px-4 py-3 text-right">Total</th>
+                  <th className="px-4 py-3 text-right">Paid</th>
+                  <th className="px-4 py-3 text-right">Due</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3 text-right">PDF</th>
                 </tr>
-              ) : (
-                patient.invoices.map((inv) => (
-                  <tr key={inv.id}>
-                    <td className="px-4 py-3 font-mono text-xs text-navy">{inv.invoiceNumber}</td>
-                    <td className="px-4 py-3 font-mono text-xs tabular-nums text-ink-muted">
-                      {inv.createdAt.slice(0, 10)}
+              </thead>
+              <tbody className="divide-y divide-dash-line">
+                {patient.invoices.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="px-4 py-6 text-center text-xs text-ink-muted">
+                      No invoices yet.
                     </td>
-                    <td className="px-4 py-3 text-right font-mono text-xs tabular-nums">
-                      BDT {Number(inv.totalAmount).toLocaleString("en-US")}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono text-xs tabular-nums text-success">
-                      BDT {Number(inv.paidAmount).toLocaleString("en-US")}
-                    </td>
-                    <td className="px-4 py-3 text-right font-mono text-xs tabular-nums text-primary-strong">
-                      BDT {Number(inv.dueAmount).toLocaleString("en-US")}
-                    </td>
-                    <td className="px-4 py-3"><span className="clinical-tag text-[0.625rem]">{inv.status}</span></td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : (
+                  patient.invoices.map((inv) => (
+                    <tr key={inv.id}>
+                      <td className="px-4 py-3 font-mono text-xs text-navy">{inv.invoiceNumber}</td>
+                      <td className="px-4 py-3 font-mono text-xs tabular-nums text-ink-muted">
+                        {inv.createdAt.slice(0, 10)}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono text-xs tabular-nums">
+                        BDT {Number(inv.totalAmount).toLocaleString("en-US")}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono text-xs tabular-nums text-success">
+                        BDT {Number(inv.paidAmount).toLocaleString("en-US")}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono text-xs tabular-nums text-primary-strong">
+                        BDT {Number(inv.dueAmount).toLocaleString("en-US")}
+                      </td>
+                      <td className="px-4 py-3"><span className="clinical-tag text-[0.625rem]">{inv.status}</span></td>
+                      <td className="px-4 py-3 text-right">
+                        <a
+                          href={`/api/dashboard/billing/${inv.id}/pdf`}
+                          className="text-xs font-medium text-primary-strong hover:underline"
+                        >
+                          PDF
+                        </a>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       ) : null}
     </div>
