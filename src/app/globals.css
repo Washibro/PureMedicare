@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Pure Medicare Hair Clinic — Three-Layer Design Token Architecture
+   Layer 1 (Primitives) -> Layer 2 (Semantic) -> Layer 3 (Component)
+   Swap brand colors in Layer 1 below to re-theme the entire application.
+   ========================================================================== */
+
+:root {
+  /* Layer 1: Brand & Neutral Primitives */
+  --color-terracotta-500: #c25934;
+  --color-terracotta-600: #a64827; /* WCAG AA 5.87:1 white-on-accent, 5.64:1 on cream */
+  --color-terracotta-700: #8c3b1e;
+  --color-terracotta-100: #f7e6de;
+
+  --color-navy-900: #13294b;
+  --color-navy-800: #1c3a67;
+
+  --color-white: #ffffff;
+  --color-cream-50: #fdfaf6;
+  --color-linen-100: #f5efe6;
+  --color-linen-200: #e8ded0;
+
+  --color-slate-900: #1e293b;
+  --color-slate-600: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-200: #e2e8f0;
+  --color-slate-50: #f8fafc;
+
+  --color-forest-600: #166534;
+  --color-forest-50: #f0fdf4;
+  --color-amber-700: #92400e;
+  --color-amber-50: #fffbeb;
+  --color-crimson-700: #b91c1c;
+  --color-crimson-50: #fef2f2;
+
+  /* Layer 2: Semantic Tokens (Public Clinic Website) */
+  --color-primary: var(--color-terracotta-500);
+  --color-primary-strong: var(--color-terracotta-600);
+  --color-primary-hover: var(--color-terracotta-700);
+  --color-primary-soft: var(--color-terracotta-100);
+  --color-on-primary: var(--color-white);
+
+  --color-navy: var(--color-navy-900);
+  --color-navy-hover: var(--color-navy-800);
+  --color-on-navy: var(--color-white);
+
+  --color-surface: var(--color-white);
+  --color-cream: var(--color-cream-50);
+  --color-cream-subtle: var(--color-linen-100);
+  --color-ink: var(--color-slate-900);
+  --color-ink-secondary: var(--color-slate-600);
+  --color-ink-muted: var(--color-slate-500);
+  --color-border: rgba(30, 41, 59, 0.1);
+  --color-border-strong: rgba(30, 41, 59, 0.18);
+
+  /* Dashboard Neutral Chrome (override inside .dashboard-shell later) */
+  --color-dash-bg: var(--color-slate-50);
+  --color-dash-border: var(--color-slate-200);
+
+  /* Semantic Feedback */
+  --color-success: var(--color-forest-600);
+  --color-success-soft: var(--color-forest-50);
+  --color-warning: var(--color-amber-700);
+  --color-warning-soft: var(--color-amber-50);
+  --color-danger: var(--color-crimson-700);
+  --color-danger-soft: var(--color-crimson-50);
+
+  /* Layer 3: Component Tokens */
+  --btn-radius: 0.5rem;
+  --card-radius: 0.75rem;
+  --panel-radius: 1rem;
+  --control-min-h: 3rem;
+  --skeleton-bg: var(--color-linen-100);
+  --skeleton-border: var(--color-linen-200);
+  --shadow-soft: 0 1px 2px rgba(19, 41, 75, 0.05), 0 4px 12px rgba(19, 41, 75, 0.04);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-strong: var(--color-primary-strong);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-on-primary: var(--color-on-primary);
+  --color-navy: var(--color-navy);
+  --color-navy-hover: var(--color-navy-hover);
+  --color-on-navy: var(--color-on-navy);
+  --color-surface: var(--color-surface);
+  --color-cream: var(--color-cream);
+  --color-cream-subtle: var(--color-cream-subtle);
+  --color-ink: var(--color-ink);
+  --color-ink-secondary: var(--color-ink-secondary);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-line: var(--color-border);
+  --color-line-strong: var(--color-border-strong);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+  --color-skeleton: var(--skeleton-bg);
+  --color-skeleton-line: var(--skeleton-border);
+  --color-dash-bg: var(--color-dash-bg);
+  --color-dash-line: var(--color-dash-border);
+
+  --font-sans: var(--font-jakarta), var(--font-bengali), system-ui, sans-serif;
+  --font-bn: var(--font-bengali), var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-btn {
+  touch-action: manipulation;
+  min-height: var(--control-min-h);
+}
+
+/* Signature hairline clinical reference tag (PM-1001, Norwood III, 3 of 6) */
+.clinical-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-navy);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  padding: 0.3em 0.65em;
+  border-radius: 0.375rem;
+  white-space: nowrap;
+}
+
+/* Calm horizontal snap strip for mobile carousels */
+.snap-strip {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.snap-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessible focus rings */
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
