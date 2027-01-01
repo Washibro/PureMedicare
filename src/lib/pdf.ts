@@ -119,3 +119,60 @@ export async function generatePrescriptionPdfBytes(
 
   return new Uint8Array(doc.output("arraybuffer"));
 }
+
+// English-only printable Patient QR ID Card (landscape CR80-proportioned card centered on A4/card PDF).
+export async function generatePatientIdCardPdfBytes(input: {
+  patientName: string;
+  patientCode: string;
+  qrToken: string;
+}): Promise<Uint8Array> {
+  const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [85.6, 54] });
+  const portalUrl = buildPatientPortalUrl(input.qrToken);
+  const qrDataUrl = await renderQrDataUrl(portalUrl, 320);
+
+  // Navy header bar
+  doc.setFillColor(19, 41, 75);
+  doc.rect(0, 0, 85.6, 13, "F");
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  doc.text(CLINIC.name, 4.5, 6);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(6.2);
+  doc.text("Mirpur 2, Amtola, 60 Feet, Dhaka", 4.5, 10);
+
+  // Patient details (left)
+  doc.setTextColor(100, 116, 139);
+  doc.setFontSize(5.8);
+  doc.text("PATIENT ID CARD", 4.5, 19);
+
+  doc.setTextColor(19, 41, 75);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  const wrappedName = doc.splitTextToSize(input.patientName, 44);
+  doc.text(wrappedName.slice(0, 2), 4.5, 24.5);
+
+  doc.setFont("courier", "bold");
+  doc.setFontSize(8.5);
+  doc.setTextColor(166, 72, 39);
+  doc.text(input.patientCode, 4.5, 36);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(5.5);
+  doc.setTextColor(71, 85, 105);
+  doc.text("Scan QR + enter last 4 digits of", 4.5, 43);
+  doc.text("your phone number to check records.", 4.5, 46.2);
+  doc.text(`Call: ${CLINIC.phone}`, 4.5, 50.2);
+
+  // QR block (right)
+  doc.setDrawColor(226, 232, 240);
+  doc.rect(53, 17, 28, 28);
+  doc.addImage(qrDataUrl, "PNG", 54, 18, 26, 26);
+
+  doc.setFontSize(5);
+  doc.setTextColor(100, 116, 139);
+  doc.text("Keep card private", 67, 48.5, { align: "center" });
+
+  return new Uint8Array(doc.output("arraybuffer"));
+}
