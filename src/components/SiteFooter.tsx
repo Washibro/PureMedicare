@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Clock, MapPin, Phone } from "lucide-react";
 import { CLINIC, getTelHref } from "@/lib/clinic";
+import { BrandLogo } from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 
 export function SiteFooter() {
@@ -12,12 +13,7 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-navy text-on-navy">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div className="space-y-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[0.5rem] bg-primary-strong text-xs font-semibold text-on-primary">
-              PM
-            </span>
-            <span className="text-base font-semibold">{CLINIC.name}</span>
-          </div>
+          <BrandLogo onDark className="h-11" />
           <p className="max-w-[30ch] text-sm leading-relaxed text-white/75">
             {t.footer.summary}
           </p>

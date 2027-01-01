@@ -4,6 +4,7 @@ import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
+import { BrandLogo } from "./BrandLogo";
 import { sanitizeCallbackUrl } from "@/lib/validation-dashboard";
 
 export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
@@ -47,12 +48,7 @@ export function LoginForm({ callbackUrl }: { callbackUrl?: string }) {
       className="w-full max-w-sm space-y-5 rounded-[var(--panel-radius)] border border-dash-line bg-surface p-6 shadow-[var(--shadow-soft)]"
     >
       <div className="space-y-2">
-        <div className="flex items-center gap-2 text-navy">
-          <span className="flex h-8 w-8 items-center justify-center rounded-[0.5rem] bg-navy text-xs font-semibold text-on-navy">
-            PM
-          </span>
-          <span className="text-sm font-semibold">Pure Medicare</span>
-        </div>
+        <BrandLogo className="h-14" />
         <h1 className="pt-1 text-xl font-semibold text-navy">Staff sign in</h1>
         <p className="text-sm text-ink-secondary">
           Authorized clinic staff only. Sessions expire after 8 hours.

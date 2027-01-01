@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CLINIC, getTelHref } from "@/lib/clinic";
+import { BrandLogo } from "./BrandLogo";
 import { useLanguage } from "./LanguageProvider";
 
 export function SiteHeader() {
@@ -37,21 +38,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 lg:px-8">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[0.5rem] bg-navy text-sm font-semibold text-on-navy"
-          >
-            PM
-          </span>
-          <span className="min-w-0 truncate">
-            <span className="block truncate text-sm font-semibold leading-tight text-navy">
-              {CLINIC.name}
-            </span>
-            <span className="block truncate text-[0.6875rem] leading-tight text-ink-muted">
-              {t.brandSub}
-            </span>
-          </span>
+        <Link href="/" className="flex min-w-0 shrink-0 items-center" aria-label={CLINIC.name}>
+          <BrandLogo className="h-10 sm:h-11" />
         </Link>
 
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import type { Role } from "@prisma/client";
+import { BrandLogo } from "./BrandLogo";
 
 interface StaffSummary {
   name: string;
@@ -69,14 +70,8 @@ export function DashboardShell({
     <div className="flex h-full flex-col justify-between p-4">
       <div className="space-y-6">
         <div className="flex items-center justify-between px-2">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[0.5rem] bg-navy text-xs font-semibold text-on-navy">
-              PM
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-navy">Pure Medicare</p>
-              <p className="text-[0.6875rem] text-ink-muted">Clinic dashboard</p>
-            </div>
+          <Link href="/dashboard" aria-label="Pure Medicare Dashboard" className="flex min-w-0 items-center">
+            <BrandLogo className="h-11" />
           </Link>
           <button
             type="button"
@@ -148,11 +143,8 @@ export function DashboardShell({
 
       {/* Mobile header */}
       <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-dash-line bg-surface px-4 lg:hidden">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-[0.375rem] bg-navy text-xs font-semibold text-on-navy">
-            PM
-          </span>
-          <span className="text-sm font-semibold text-navy">Dashboard</span>
+        <Link href="/dashboard" aria-label="Pure Medicare Dashboard" className="flex items-center">
+          <BrandLogo className="h-9" />
         </Link>
         <div className="flex items-center gap-2">
           <Link
